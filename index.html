@@ -186,6 +186,13 @@
             position: absolute;
             inset: 0;
             height: auto;
+
+        /* 룬 결과: 넘쳐도 위가 잘리지 않게 */
+        #rune-result-container {
+            justify-content: flex-start;
+        }
+        #rune-result-container > :first-child { margin-top: auto; }
+        #rune-result-container > :last-child { margin-bottom: auto; }
         }
     </style>
 </head>
