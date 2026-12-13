@@ -136,9 +136,9 @@ updateItem(id, patch)  →  renderItem(item)  →  schedulePersist()
 
 
 
+---
 
-
-- ## 개선 기록 (v2 → v3): 안드로이드 앱 출시 준비
+## 개선 기록 (v2 → v3): 안드로이드 앱 출시 준비
 
 ### 1. 모바일 레이아웃 수정
 
