@@ -172,6 +172,18 @@
         ::-webkit-scrollbar-thumb:hover {
             background: rgba(255, 255, 255, 0.3);
         }
+
+        /* 폰 화면: 제단 영역을 더 길게 */
+        @media (max-width: 767px) {
+            #altar-workspace { min-height: 70dvh; }
+        }
+
+        /* 캔버스가 제단 영역을 항상 꽉 채우게 */
+        #altar-canvas {
+            position: absolute;
+            inset: 0;
+            height: auto;
+        }
     </style>
 </head>
 <body class="theme-minimal min-h-screen flex flex-col justify-between select-none">
