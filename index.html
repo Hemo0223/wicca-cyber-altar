@@ -175,7 +175,10 @@
 
         /* 폰 화면: 제단 영역을 더 길게 */
         @media (max-width: 767px) {
-            #altar-workspace { min-height: 70dvh; }
+            {
+                height: 70dvh;
+                flex: none;
+            }
         }
 
         /* 캔버스가 제단 영역을 항상 꽉 채우게 */
