@@ -1,0 +1,8 @@
+/* Pretendard (SIL Open Font License 1.1) - 가변 글꼴 하나로 모든 굵기를 표현 */
+@font-face {
+    font-family: 'Pretendard';
+    font-weight: 45 920;
+    font-style: normal;
+    font-display: swap;
+    src: url('PretendardVariable.woff2') format('woff2-variations'), url('PretendardVariable.woff2') format('woff2');
+}
