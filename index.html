@@ -5,15 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-i18n="appTitle">사이버 제단 (Digital Cyber Altar)</title>
     <!-- Tailwind CSS -->
-    <!-- 주의: Tailwind Play CDN은 개발/프로토타입용. 배포 시에는 Tailwind CLI로 CSS를 빌드해 교체 권장 -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind CLI로 미리 빌드한 CSS. HTML에 새 클래스를 쓰면 css/tailwind.css를 다시 빌드해야 함 -->
+    <link rel="stylesheet" href="css/tailwind.css">
     <!-- Lucide Icons -->
-    <!-- 버전 고정: @latest는 새 메이저 버전이 나오면 아이콘 이름이 바뀌어 예고 없이 깨질 수 있음 -->
-    <script src="https://unpkg.com/lucide@1.24.0/dist/umd/lucide.min.js"></script>
-    <!-- Pretendard는 Google Fonts에 없어서 공식 jsDelivr CDN 사용 (페이지에 쓰인 글자만 내려받는 동적 서브셋) -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+    <!-- Lucide 1.24.0을 저장소에 직접 포함 (버전 고정) -->
+    <script src="js/lucide.min.js"></script>
+    <!-- Pretendard 가변 글꼴을 저장소에 직접 포함 (OFL, fonts/Pretendard-LICENSE.txt) -->
+    <link rel="stylesheet" href="fonts/pretendard.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&display=swap');
 
         :root {
             --bg-primary: #12131C;
@@ -186,14 +185,13 @@
             position: absolute;
             inset: 0;
             height: auto;
-
+        }
         /* 룬 결과: 넘쳐도 위가 잘리지 않게 */
         #rune-result-container {
             justify-content: flex-start;
         }
         #rune-result-container > :first-child { margin-top: auto; }
         #rune-result-container > :last-child { margin-bottom: auto; }
-        }
     </style>
 </head>
 <body class="theme-minimal min-h-screen flex flex-col justify-between select-none">
@@ -536,8 +534,8 @@
             <div class="mt-4 pt-3 border-t border-white/10">
                 <label class="block text-xs font-medium text-slate-300 mb-1.5" data-i18n="crystalModal.customLabel">직접 이름 지정하기 (커스텀)</label>
                 <div class="flex gap-2">
-                    <input type="text" id="custom-crystal-input" data-i18n-placeholder="crystalModal.customPlaceholder" placeholder="예: 무지개 아쿠아마린" class="flex-1 bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-pink-500/50">
-                    <button id="apply-custom-crystal-btn" class="px-4 py-2 bg-pink-600 hover:bg-pink-500 text-xs font-medium text-white rounded-xl transition" data-i18n="crystalModal.apply">
+                    <input type="text" id="custom-crystal-input" data-i18n-placeholder="crystalModal.customPlaceholder" placeholder="예: 무지개 아쿠아마린" class="flex-1 min-w-0 bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-pink-500/50">
+                    <button id="apply-custom-crystal-btn" class="flex-shrink-0 px-4 py-2 bg-pink-600 hover:bg-pink-500 text-xs font-medium text-white rounded-xl transition" data-i18n="crystalModal.apply">
                         적용
                     </button>
                 </div>
@@ -1812,6 +1810,12 @@
             $('crystal-select-btn').addEventListener('click', () => openCrystalModal());
             $('close-crystal-modal-btn').addEventListener('click', closeCrystalModal);
             $('apply-custom-crystal-btn').addEventListener('click', applyCustomCrystalName);
+            $('custom-crystal-input').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.isComposing) {
+                    e.preventDefault();
+                    applyCustomCrystalName();
+                }
+            });
             $('crystal-preset-list').addEventListener('click', (e) => {
                 const btn = e.target.closest('[data-preset-id]');
                 if (btn) applyCrystalPreset(btn.dataset.presetId);
